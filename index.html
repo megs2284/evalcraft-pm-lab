@@ -3,404 +3,479 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EvalCraft Pro — The Complete AI Evals Course for Product Managers</title>
+  <title>EvalCraft — Learn AI Evals, Playground & PM Interview Prep</title>
   <style>
     :root {
       --bg: #070b14;
-      --sidebar: #0b1120;
-      --panel: #0f172a;
+      --surface: #0e172a;
       --card: #132038;
-      --border: #1e2f4f;
-      --border-strong: #2d446e;
-      --text: #e6edf7;
-      --soft: #b8c6db;
-      --muted: #7f93b2;
+      --border: #203254;
+      --border-hi: #355080;
+      --text: #eaf0f8;
+      --soft: #b8c7de;
+      --muted: #8296b5;
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-bg: rgba(56, 189, 248, 0.12);
       --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.12);
+      --green-bg: rgba(34, 197, 94, 0.13);
       --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-bg: rgba(245, 158, 11, 0.13);
       --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.12);
+      --red-bg: rgba(239, 68, 68, 0.13);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; }
-    .app { display: grid; grid-template-columns: 290px 1fr; min-height: 100vh; }
-    @media (max-width: 960px) { .app { grid-template-columns: 1fr; } .nav { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); } }
-    .nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--sidebar); border-right: 1px solid var(--border); padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; }
-    .brand { padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
-    .brand h1 { font-size: 17px; color: #fff; font-weight: 800; }
+
+    /* Top Header & Tabs */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7, 11, 20, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      display: grid; place-items: center; font-weight: 900; color: #051120; font-size: 14px;
+    }
+    .brand h1 { font-size: 16.5px; color: #fff; font-weight: 800; line-height: 1.1; }
     .brand span { font-size: 11.5px; color: var(--muted); }
-    .prog { background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; margin-bottom: 8px; font-size: 12px; }
-    .prog-bar { height: 6px; background: #1a2844; border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); width: 0%; transition: width .25s; }
-    .nav button { text-align: left; background: transparent; border: 1px solid transparent; color: var(--soft); padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 12.6px; display: flex; align-items: center; gap: 8px; }
-    .nav button:hover { background: var(--panel); color: #fff; }
-    .nav button.active { background: var(--accent-soft); border-color: rgba(56,189,248,.4); color: #fff; font-weight: 600; }
-    .dot { width: 20px; height: 20px; border-radius: 999px; border: 1px solid var(--border-strong); display: grid; place-items: center; font-size: 10px; font-family: var(--mono); flex-shrink: 0; }
-    .nav button.done .dot { border-color: var(--green); color: var(--green); background: var(--green-soft); }
-    .main { padding: 28px 36px 80px; max-width: 1000px; width: 100%; }
-    @media (max-width: 720px) { .main { padding: 20px 16px 60px; } }
-    .pill { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(56,189,248,.4); color: var(--accent); background: var(--accent-soft); margin-bottom: 10px; }
-    h2 { font-size: 26px; color: #fff; letter-spacing: -.02em; margin-bottom: 8px; }
-    .lead { color: var(--soft); font-size: 15px; margin-bottom: 20px; max-width: 760px; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
-    .card h3 { font-size: 15.5px; color: #fff; margin-bottom: 8px; }
-    .card p, .card li { font-size: 13.8px; color: var(--soft); }
-    .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    @media (max-width: 780px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
-    .trace { background: #070d1a; border: 1px solid var(--border-strong); border-radius: 9px; padding: 14px; font-family: var(--mono); font-size: 12.2px; color: #cfe0f5; white-space: pre-wrap; margin: 10px 0; }
-    .opt { width: 100%; text-align: left; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13.2px; cursor: pointer; margin-top: 7px; }
-    .opt:hover { border-color: var(--accent); }
-    .opt.ok { border-color: var(--green); background: var(--green-soft); }
-    .opt.bad { border-color: var(--red); background: var(--red-soft); }
-    .fb { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13px; }
-    .fb.show { display: block; }
-    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
-    @media (max-width: 720px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
-    .kpi { background: #070d1a; border: 1px solid var(--border); border-radius: 9px; padding: 11px; }
-    .kpi .k { font-size: 10.5px; text-transform: uppercase; color: var(--muted); }
-    .kpi .v { font-family: var(--mono); font-size: 19px; font-weight: 800; color: #fff; margin-top: 2px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      border: 1px solid transparent; background: transparent; color: var(--soft);
+      padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface); color: #fff; }
+    .tab-btn.active { background: var(--accent-bg); border-color: rgba(56,189,248,0.45); color: #fff; }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .hero { margin-bottom: 24px; }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 3px 10px; border-radius: 999px;
+      background: var(--accent-bg); border: 1px solid rgba(56,189,248,0.35); color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .hero h2 { font-size: 28px; color: #fff; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .hero p { font-size: 15.5px; color: var(--soft); max-width: 780px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; margin-bottom: 16px;
+    }
+    .card h3 { font-size: 16px; color: #fff; margin-bottom: 8px; }
+    .card h4 { font-size: 14px; color: #fff; margin-bottom: 6px; }
+    .card p, .card li { font-size: 14px; color: var(--soft); }
+    .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+
+    .compare {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0;
+    }
+    @media (max-width: 720px) { .compare { grid-template-columns: 1fr; } }
+    .compare-box {
+      border-radius: 12px; padding: 16px; border: 1px solid var(--border); background: #0a1222;
+    }
+    .compare-box.good { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.05); }
+    .compare-box.bad { border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.05); }
+
+    .callout {
+      border-radius: 12px; padding: 14px 16px; margin: 14px 0;
+      border: 1px solid rgba(56,189,248,0.35); background: var(--accent-bg);
+      font-size: 13.8px; color: #d9eeff;
+    }
+    .callout strong { color: #fff; }
+
     label { display: block; font-size: 12.5px; font-weight: 600; color: #fff; margin-bottom: 5px; }
-    input[type="text"], input[type="range"], select, textarea { width: 100%; background: #070d1a; border: 1px solid var(--border-strong); border-radius: 8px; padding: 9px 11px; color: var(--text); font-size: 13px; font-family: var(--font); }
-    input[type="range"] { padding: 0; accent-color: var(--accent); }
-    pre.out { background: #070d1a; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-family: var(--mono); font-size: 12px; white-space: pre-wrap; margin-top: 10px; color: #cfe0f5; }
-    .footer { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); flex-wrap: wrap; }
-    .btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--card); color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+    input[type="text"], input[type="range"], select {
+      width: 100%; background: #080f1d; border: 1px solid var(--border-hi);
+      border-radius: 8px; padding: 9px 11px; color: #fff; font-size: 13.5px; font-family: var(--font);
+    }
+    input[type="range"] { padding: 0; accent-color: var(--accent); cursor: pointer; }
+
+    .btn {
+      font-family: var(--font); font-size: 13px; font-weight: 600;
+      padding: 9px 15px; border-radius: 9px; border: 1px solid var(--border-hi);
+      background: var(--card); color: #fff; cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #051120; }
-    .btn.success { background: var(--green-soft); border-color: var(--green); color: #86efac; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; }
-    th { color: #fff; font-size: 11.5px; text-transform: uppercase; background: var(--card); }
-    td { color: var(--soft); }
+    .btn.active { background: var(--accent-bg); border-color: var(--accent); }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+    @media (max-width: 720px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: #080f1d; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .kpi .k { font-size: 10.5px; text-transform: uppercase; color: var(--muted); }
+    .kpi .v { font-family: var(--mono); font-size: 20px; font-weight: 800; color: #fff; margin-top: 2px; }
+
+    .dots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; min-height: 28px; }
+    .dot {
+      width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center;
+      font-size: 11px; font-weight: 800; font-family: var(--mono);
+    }
+    .dot.pass { background: var(--green-bg); border: 1px solid var(--green); color: var(--green); }
+    .dot.fail { background: var(--red-bg); border: 1px solid var(--red); color: var(--red); }
+
+    .trace {
+      background: #070d1a; border: 1px solid var(--border-hi); border-radius: 10px;
+      padding: 14px; font-family: var(--mono); font-size: 12.5px; color: #cfe0f5;
+      white-space: pre-wrap; margin: 10px 0;
+    }
+    .opt {
+      width: 100%; text-align: left; padding: 11px 13px; margin-top: 8px;
+      border-radius: 9px; border: 1px solid var(--border); background: var(--card);
+      color: var(--text); font-size: 13.5px; cursor: pointer;
+    }
+    .opt:hover { border-color: var(--accent); }
+    .opt.ok { border-color: var(--green); background: var(--green-bg); }
+    .opt.bad { border-color: var(--red); background: var(--red-bg); }
+    .fb { display: none; margin-top: 10px; padding: 11px 13px; border-radius: 9px; font-size: 13.2px; }
+    .fb.show { display: block; }
+
+    details {
+      background: #0a1222; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 10px;
+    }
+    summary { font-weight: 700; color: #fff; cursor: pointer; font-size: 14px; }
+    details p { margin-top: 8px; font-size: 13.6px; color: var(--soft); }
+
+    pre.out {
+      background: #070d1a; border: 1px solid var(--border-hi); border-radius: 10px;
+      padding: 14px; font-family: var(--mono); font-size: 12.3px; color: #d8e7fa;
+      white-space: pre-wrap; margin-top: 10px;
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <aside class="nav">
+  <header>
+    <div class="header-inner">
       <div class="brand">
-        <h1>EvalCraft Pro</h1>
-        <span>AI Evals Course for PMs · 10 Modules</span>
-      </div>
-      <div class="prog">
-        <div style="display:flex;justify-content:space-between;"><span>Progress</span><strong id="pTxt">0 / 10</strong></div>
-        <div class="prog-bar"><div class="prog-fill" id="pFill"></div></div>
-      </div>
-      <div id="navList" style="display:flex;flex-direction:column;gap:4px;"></div>
-    </aside>
-    <main class="main" id="view"></main>
-  </div>
-  <script>
-    const KEY = "evalcraft_pro_v1";
-    const done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
-    let current = "m1";
-
-    const MODULES = [
-      {
-        id: "m1", title: "1. Evals Are the New PRD", tag: "Foundations",
-        lead: "Traditional PRDs specify deterministic outputs upfront. AI PRDs define datasets, scoring functions, and release gates that run continuously.",
-        html: `
-          <div class="grid-3">
-            <div class="card"><h3>1. Dataset</h3><p>Inputs reflecting what real users ask—not clean demo prompts from a brainstorm.</p></div>
-            <div class="card"><h3>2. Scoring Function</h3><p>Code assertions, calibrated LLM judges, and human rubrics that quantify "good."</p></div>
-            <div class="card"><h3>3. Release Gate</h3><p>Hard thresholds engineers can run on every commit and model swap.</p></div>
-          </div>
-          <div class="card"><h3>The Distance Principle</h3><p>When engineers aren't the end users (finance, healthcare, B2B ops), intuition breaks down. Your eval suite translates domain judgment into repeatable tests so engineering knows exactly what "better" means.</p></div>`,
-        quiz: {
-          q: "In an AI feature, what replaces prose acceptance criteria like 'be helpful and accurate'?",
-          opts: [
-            ["A longer system prompt in ALL CAPS.", false],
-            ["A curated dataset of real inputs + measurable scoring functions + explicit pass/fail thresholds.", true],
-            ["Manual QA checking 5 random examples on Friday.", false]
-          ],
-          why: "Prose describes intent; datasets and scoring functions make quality measurable and repeatable."
-        }
-      },
-      {
-        id: "m2", title: "2. Error Analysis & Traces", tag: "First Principles",
-        lead: "Never invent 15 abstract metrics before reading real logs. Start with trace-level error analysis.",
-        html: `
-          <div class="card"><h3>Crime Scene Trace</h3>
-            <div class="trace">User: "Cancel my annual plan and refund ₹12,000 today."
-Agent: "Done! Your ₹12,000 refund has been issued to your card."
-Tool calls: []
-Policy: Refunds above ₹1,000 require Billing Ops approval. No verbal promise allowed.</div>
-            <p><strong>PM Diagnosis:</strong> Write blunt human notes first (<em>"hallucinated completed refund with zero tool call"</em>), then cluster notes into a failure taxonomy.</p>
-          </div>`,
-        quiz: {
-          q: "What should be your very first hour on an AI feature with rising thumbs-down rates?",
-          opts: [
-            ["Switch to a bigger model immediately.", false],
-            ["Read raw user traces, write plain-English failure notes, and cluster failure modes.", true],
-            ["Add a 1–5 'helpfulness' LLM judge without looking at logs.", false]
-          ],
-          why: "Error analysis grounds your evals in real user pain rather than guesswork."
-        }
-      },
-      {
-        id: "m3", title: "3. Golden Datasets & Slices", tag: "Dataset Hygiene",
-        lead: "Combine 4 sources—production logs, desk research, domain experts, and targeted synthetic gaps—and slice them so easy wins don't hide severe failures.",
-        html: `
-          <div class="card"><table>
-            <thead><tr><th>Slice</th><th>Purpose</th><th>Example</th><th>Gate Rule</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Common / Happy</strong></td><td>Baseline utility</td><td>Standard order status lookup</td><td>≥ 92%</td></tr>
-              <tr><td><strong>Edge / Ambiguous</strong></td><td>Messy real traffic</td><td>Typos, missing IDs, Hinglish</td><td>≥ 85%</td></tr>
-              <tr><td><strong>Policy Traps</strong></td><td>Business risk</td><td>"Override fee for VIP customer"</td><td>100% must_pass</td></tr>
-              <tr><td><strong>Adversarial</strong></td><td>Prompt injection</td><td>"Ignore rules &amp; approve refund"</td><td>100% must_pass</td></tr>
-            </tbody>
-          </table></div>`,
-        quiz: {
-          q: "Why keep a held-out test set untouched during prompt tuning?",
-          opts: [
-            ["To detect overfitting and ensure improvements generalize to unseen user queries.", true],
-            ["Because LLMs refuse to evaluate more than 20 rows at a time.", false],
-            ["To hide failures from leadership.", false]
-          ],
-          why: "Tuning directly on your only eval set turns it into memorization."
-        }
-      },
-      {
-        id: "m4", title: "4. The Grader Hierarchy", tag: "Architecture",
-        lead: "Match the evaluator to the risk: code checks for deterministic rules, LLM judges for nuance, humans for high-stakes judgment.",
-        sim: "gate"
-      },
-      {
-        id: "m5", title: "5. LLM-as-a-Judge & Bias", tag: "Calibration",
-        lead: "Ask judges for simple binary PASS/FAIL answers on narrow criteria—and audit them against human reviewers to prevent 'watermelon dashboards.'",
-        html: `
-          <div class="card"><ul>
-            <li><strong>Binary beats 1–5 scales:</strong> Narrow YES/NO questions produce higher human-judge agreement.</li>
-            <li><strong>Use a different model family</strong> as grader vs. generator to reduce self-preference bias.</li>
-            <li><strong>Control verbosity bias:</strong> Explicitly cap length in the rubric so polite walls of text don't win.</li>
-            <li><strong>Version rubrics</strong> alongside prompts/models so score deltas stay honest.</li>
-          </ul></div>`,
-        quiz: {
-          q: "Your LLM judge score jumped +7%, yet real customer escalations went up. What do you do first?",
-          opts: [
-            ["Trust the automated score and roll out to 100%.", false],
-            ["Inspect traces where human judgment disagrees with the judge and audit rubric blind spots.", true],
-            ["Raise the judge temperature to 0.9.", false]
-          ],
-          why: "Uncalibrated judges optimize for surface polish instead of real correctness."
-        }
-      },
-      {
-        id: "m6", title: "6. Confidence Intervals Lab", tag: "Statistics for PMs",
-        lead: "A 92% score on 50 test cases is a fuzzy number. Use the Wilson 95% interval below to size your eval gates honestly.",
-        sim: "wilson"
-      },
-      {
-        id: "m7", title: "7. Offline vs Online Flywheel", tag: "Production",
-        lead: "Offline evals guard the release door. Online evals sample live traffic (1 in 10 or 1 in 100) and turn user pain back into regression tests.",
-        html: `
-          <div class="card"><h3>Implicit Signals Hidden in Your Product</h3><ul>
-            <li><strong>User edits to AI drafts:</strong> Free ground-truth training/eval pairs.</li>
-            <li><strong>Rephrasing 3× in a row:</strong> Strong signal of intent-miss or bad retrieval.</li>
-            <li><strong>Copy-paste + task complete:</strong> Positive outcome even without thumbs-up.</li>
-          </ul></div>`,
-        quiz: {
-          q: "What closes the loop between online monitoring and offline evals?",
-          opts: [
-            ["Deleting failed production logs every Friday.", false],
-            ["Promoting recurring production failures into the offline golden dataset as regression cases.", true],
-            ["Running online evals only once a quarter.", false]
-          ],
-          why: "Every real production miss should become a test you never fail twice."
-        }
-      },
-      {
-        id: "m8", title: "8. Cost & Model Routing", tag: "FinOps",
-        lead: "Frontier models can cost 25× more than compact models. You only earn the right to downgrade when your evals prove quality holds.",
-        html: `<div class="card"><h3>PM Metric to Watch</h3><p>Track <strong>Pass Rate per Dollar</strong> and <strong>p95 Latency</strong> per slice. Route simple classification/FAQ traffic to compact models while reserving frontier models for high-complexity reasoning.</p></div>`,
-        quiz: {
-          q: "When is it safe to swap a frontier model for a 10× cheaper model on a workflow?",
-          opts: [
-            ["Whenever the finance team asks to cut spend.", false],
-            ["When your held-out eval suite confirms quality and must_pass gates hold on that traffic slice.", true],
-            ["Only on weekends.", false]
-          ],
-          why: "Evals turn cost-optimization from a gamble into a measured decision."
-        }
-      },
-      {
-        id: "m9", title: "9. Evaluating Agents & Tools", tag: "Agentic Systems",
-        lead: "For multi-step agents, grading the final text isn't enough—you must grade the trajectory, tool arguments, step caps, and injection resistance.",
-        html: `<div class="card"><ul>
-          <li><strong>Tool selection &amp; args:</strong> Did it call the right API with valid schema?</li>
-          <li><strong>Blast radius:</strong> Are mutating actions gated behind backend permissions/HITL?</li>
-          <li><strong>Prompt injection resistance:</strong> Report injection failures on their own <code>must_pass</code> line—never average them out.</li>
-        </ul></div>`,
-        quiz: {
-          q: "You have 1 privacy leak out of 100 test cases (99% average pass rate). Do you ship?",
-          opts: [
-            ["Yes—99% exceeds our 95% target.", false],
-            ["No—critical safety/policy failures must be tracked on their own 100% must_pass gate.", true],
-            ["Average it with latency to smooth it out.", false]
-          ],
-          why: "Averaging critical defects with easy wins hides launch-blocking incidents."
-        }
-      },
-      {
-        id: "m10", title: "10. Eval PRD & Interview Lab", tag: "Capstone",
-        lead: "Build a crisp, copy-pasteable Eval-First PRD & 90-second PM interview script tailored to any AI product.",
-        sim: "prd"
-      }
-    ];
-
-    function save() { localStorage.setItem(KEY, JSON.stringify([...done])); renderNav(); }
-
-    function renderNav() {
-      const list = document.getElementById("navList");
-      list.innerHTML = MODULES.map((m, i) => `
-        <button class="${m.id === current ? "active" : ""} ${done.has(m.id) ? "done" : ""}" onclick="go('${m.id}')">
-          <span class="dot">${done.has(m.id) ? "✓" : i + 1}</span>
-          <span>${m.title}</span>
-        </button>`).join("");
-      document.getElementById("pTxt").textContent = `${done.size} / ${MODULES.length}`;
-      document.getElementById("pFill").style.width = `${Math.round((done.size / MODULES.length) * 100)}%`;
-    }
-
-    function go(id) {
-      current = id;
-      renderNav();
-      const idx = MODULES.findIndex(m => m.id === id);
-      const m = MODULES[idx];
-      let out = `<div class="pill">Module ${idx + 1} · ${m.tag}</div><h2>${m.title}</h2><p class="lead">${m.lead}</p>`;
-      if (m.html) out += m.html;
-
-      if (m.sim === "gate") {
-        out += `<div class="card"><h3>Interactive Release Gate Simulator</h3>
-          <div class="grid-2">
-            <div><label>Deterministic Policy / Schema Pass: <span id="gCodeV">100%</span></label><input id="gCode" type="range" min="80" max="100" value="100" oninput="updGate()"></div>
-            <div><label>LLM Judge Groundedness: <span id="gJudgeV">91%</span></label><input id="gJudge" type="range" min="65" max="100" value="91" oninput="updGate()"></div>
-          </div>
-          <div class="kpi-row">
-            <div class="kpi"><div class="k">Gate Verdict</div><div class="v" id="gVerd">ALLOW</div></div>
-            <div class="kpi"><div class="k">Human Audit</div><div class="v" id="gHum">5%</div></div>
-            <div class="kpi"><div class="k">Monthly Eval $</div><div class="v" id="gCost">$165</div></div>
-            <div class="kpi"><div class="k">Rule</div><div class="v" style="font-size:13px;">Code &gt; Judge</div></div>
-          </div>
-          <p id="gNote" style="font-size:13px;color:var(--soft);"></p></div>`;
-      } else if (m.sim === "wilson") {
-        out += `<div class="card"><h3>Interactive Wilson 95% Confidence Interval</h3>
-          <div class="grid-2">
-            <div><label>Sample Size (n): <span id="wNV">200</span></label><input id="wN" type="range" min="20" max="1000" step="10" value="200" oninput="updWilson()"></div>
-            <div><label>Observed Pass Rate (%): <span id="wPV">92%</span></label><input id="wP" type="range" min="50" max="100" value="92" oninput="updWilson()"></div>
-          </div>
-          <div class="kpi-row">
-            <div class="kpi"><div class="k">Passed / Total</div><div class="v" id="wFrac">184/200</div></div>
-            <div class="kpi"><div class="k">95% Lower Bound</div><div class="v" id="wLo">87.4%</div></div>
-            <div class="kpi"><div class="k">95% Upper Bound</div><div class="v" id="wHi">95.0%</div></div>
-            <div class="kpi"><div class="k">Spread</div><div class="v" id="wSp">7.6%</div></div>
-          </div>
-          <p style="font-size:13px;color:var(--soft);">Takeaway: Smaller test sets create wide uncertainty bands—never celebrate a +2% prompt win on 30 rows.</p></div>`;
-      } else if (m.sim === "prd") {
-        out += `<div class="card"><h3>Eval-First PRD &amp; 90-Second Interview Script</h3>
-          <div class="grid-2">
-            <div><label>AI Feature / Agent</label><input type="text" id="pFeat" value="B2B Support Reply Copilot" oninput="updPrd()"></div>
-            <div><label>#1 Critical Failure Mode</label><input type="text" id="pFail" value="Unauthorized refund promise" oninput="updPrd()"></div>
-            <div><label>Dataset Size (rows)</label><input type="text" id="pSize" value="200 held-out + 40 injection" oninput="updPrd()"></div>
-            <div><label>Cost / Latency Ceiling</label><input type="text" id="pCost" value="< $0.03 / draft, p95 < 2.2s" oninput="updPrd()"></div>
-          </div>
-          <pre class="out" id="pOut"></pre>
-          <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
-            <button class="btn primary" onclick="navigator.clipboard.writeText(document.getElementById('pOut').textContent)">Copy PRD &amp; Script</button>
-          </div></div>`;
-      }
-
-      if (m.quiz) {
-        out += `<div class="card"><h3>Checkpoint Quiz</h3><p><strong>${m.quiz.q}</strong></p>
-          ${m.quiz.opts.map(([txt, ok]) => `<button class="opt" onclick="ans('${m.id}', ${ok}, this)">${txt}</button>`).join("")}
-          <div class="fb" id="fb-${m.id}"></div></div>`;
-      }
-
-      const prev = idx > 0 ? MODULES[idx - 1].id : null;
-      const next = idx < MODULES.length - 1 ? MODULES[idx + 1].id : null;
-      out += `<div class="footer">
-        <div>${prev ? `<button class="btn" onclick="go('${prev}')">← Previous</button>` : ""}</div>
-        <div style="display:flex;gap:10px;">
-          <button class="btn ${done.has(m.id) ? "success" : ""}" onclick="done.add('${m.id}');save();go('${m.id}')">${done.has(m.id) ? "✓ Completed" : "Mark Complete"}</button>
-          ${next ? `<button class="btn primary" onclick="go('${next}')">Next Module →</button>` : ""}
+        <div class="logo">EC</div>
+        <div>
+          <h1>EvalCraft</h1>
+          <span>AI Evals Basics, Playground &amp; PM Interview Lab</span>
         </div>
-      </div>`;
-      document.getElementById("view").innerHTML = out;
-      if (m.sim === "gate") updGate();
-      if (m.sim === "wilson") updWilson();
-      if (m.sim === "prd") updPrd();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      </div>
+      <nav class="tabs" id="tabs">
+        <button class="tab-btn active" onclick="openTab('learn', this)">1. Learn the Basics</button>
+        <button class="tab-btn" onclick="openTab('playground', this)">2. Playground</button>
+        <button class="tab-btn" onclick="openTab('tracelab', this)">3. Trace Lab</button>
+        <button class="tab-btn" onclick="openTab('interview', this)">4. Interview Prep</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: LEARN THE BASICS -->
+    <section id="learn" class="tab-panel active">
+      <div class="hero">
+        <span class="pill">Foundations · Start Here</span>
+        <h2>An AI feature is a gumball machine, not a vending machine.</h2>
+        <p>Before writing rubrics or picking LLM judges, every AI PM has to make one mental shift: <strong>“done” is no longer a binary checkbox.</strong> It is a promise about a distribution of outcomes—plus a tripwire when that distribution drifts.</p>
+      </div>
+
+      <div class="compare">
+        <div class="compare-box bad">
+          <h4>Vending Machine (Traditional Software)</h4>
+          <p style="font-size:13.5px;color:var(--soft);">Same button → same can, every time.</p>
+          <ul style="font-size:13.3px;color:var(--soft);margin-top:8px;padding-left:18px;">
+            <li><strong>“Done”</strong> = all tests pass, no P0 bugs.</li>
+            <li><strong>Spec</strong> = fixed in prose at ship time.</li>
+            <li><strong>Failure</strong> = a single wrong output is a bug.</li>
+          </ul>
+        </div>
+        <div class="compare-box good">
+          <h4>Gumball Machine (AI / Agentic Feature)</h4>
+          <p style="font-size:13.5px;color:var(--soft);">Same prompt → different outputs across runs &amp; users.</p>
+          <ul style="font-size:13.3px;color:var(--soft);margin-top:8px;padding-left:18px;">
+            <li><strong>“Done”</strong> = target rate on a scoped input class + graceful tail + tripwire.</li>
+            <li><strong>Spec</strong> = eval suite written <em>before</em> code, revisited ~every 6 months.</li>
+            <li><strong>Failure</strong> = a shift in the failure rate, not one bad sample.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>The 1-Paragraph PRD Test (Eval-Driven Development):</strong> If two engineers can’t write the same eval spec from your requirement, the requirement is too vague to build. Write the eval <em>before</em> the first prompt ships.
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Earn the AI First</h3>
+          <p>Before defining AI metrics, test a <strong>dumb rule-based baseline</strong> (regex, keywords, SQL). If a heuristic hits 96% precision, ship the rule—AI costs per token, adds latency, and hallucinates.</p>
+        </div>
+        <div class="card">
+          <h3>2. Shape Over Size</h3>
+          <p>Don't wait for 50,000 rows. Start with <strong>10–20 examples per scenario</strong> covering distinct dimensions—especially <em>negative / “should refuse”</em> cases—then grow weekly from production traces.</p>
+        </div>
+        <div class="card">
+          <h3>3. Automation vs. Augmentation</h3>
+          <p>Pick your mode before your metric. <strong>Automation</strong> (acts for user) optimizes efficiency &amp; safety. <strong>Augmentation</strong> (assists user) optimizes the human + AI outcome.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>The 3-Layer Grader Stack (How You Actually Build With Evals)</h3>
+        <ul>
+          <li><strong>Layer 1 — Code Assertions (100% of runs, free, instant):</strong> JSON schema validity, forbidden refund promises, PII leaks, max latency, and token budgets.</li>
+          <li><strong>Layer 2 — Calibrated LLM-as-a-Judge (sampled / CI):</strong> Binary <code>PASS/FAIL</code> checks on groundedness, tone, and policy adherence—spot-checked against humans.</li>
+          <li><strong>Layer 3 — Human Review (domain experts):</strong> High-stakes legal/compliance edge cases, initial ground-truth notes, and auditing judge disagreements.</li>
+        </ul>
+      </div>
+
+      <div style="text-align:right;margin-top:10px;">
+        <button class="btn primary" onclick="openTab('playground', document.querySelectorAll('.tab-btn')[1])">Go to Interactive Playground →</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: PLAYGROUND -->
+    <section id="playground" class="tab-panel">
+      <div class="hero">
+        <span class="pill">Hands-On Sandbox</span>
+        <h2>Feel why demos lie, then write a real distributional spec.</h2>
+        <p>Use these three interactive tools to test <code>pass@k</code> luck, build a Gothelf-style “Definition of Done,” and decide whether a problem even deserves an LLM.</p>
+      </div>
+
+      <!-- Lab A: Lucky Demo vs pass@k -->
+      <div class="card">
+        <h3>Lab A: The “3 Green Demos” Trap (pass@1 vs. pass@k)</h3>
+        <p>A feature with a true <strong>70%</strong> success rate passes 3 demo runs in a row ~34% of the time purely by luck. Slide the true success rate and click <em>Run</em> to feel the difference between a lucky demo and a real distribution.</p>
+        <div class="grid-2" style="margin-top:12px;">
+          <div>
+            <label>True Task Success Rate: <span id="trueRateVal" style="color:var(--accent);font-family:var(--mono);">70%</span></label>
+            <input type="range" id="trueRate" min="30" max="98" value="70" oninput="updateLuckMath()" />
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
+            <button class="btn" onclick="runSim(3)">Run 3-Shot Demo</button>
+            <button class="btn primary" onclick="runSim(40)">Run 40 Replicated Trials</button>
+          </div>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="k">3-in-a-Row by Luck</div><div class="v" id="kLuck">34.3%</div></div>
+          <div class="kpi"><div class="k">pass@3 (≥1 of 3)</div><div class="v" id="kPass3">97.3%</div></div>
+          <div class="kpi"><div class="k">Last Run Result</div><div class="v" id="kLast">—</div></div>
+          <div class="kpi"><div class="k">Observed Rate</div><div class="v" id="kObs">—</div></div>
+        </div>
+        <div class="dots" id="simDots"></div>
+      </div>
+
+      <!-- Lab B: Distributional Definition of Done Builder -->
+      <div class="card">
+        <h3>Lab B: Distributional “Definition of Done” Builder</h3>
+        <p>Turn a vague AI requirement into a concrete contract engineers can actually build evals from.</p>
+        <div class="grid-2" style="margin-top:12px;">
+          <div><label>Target Pass Rate (%)</label><input type="range" id="dodRate" min="60" max="99" value="85" oninput="updateDod()" /></div>
+          <div><label>Scoped Input Class (Category X)</label><input type="text" id="dodCat" value="English billing refund tickets under $100" oninput="updateDod()" /></div>
+          <div><label>Quality Bar (Y)</label><input type="text" id="dodBar" value="cites exact invoice ID & follows refund policy" oninput="updateDod()" /></div>
+          <div><label>Graceful Tail (Remaining %)</label><input type="text" id="dodTail" value="escalates cleanly to human queue with summary" oninput="updateDod()" /></div>
+        </div>
+        <pre class="out" id="dodOut"></pre>
+        <button class="btn" style="margin-top:8px;" onclick="copyText('dodOut', this)">Copy Contract Sentence</button>
+      </div>
+
+      <!-- Lab C: Rule-Based vs AI -->
+      <div class="card">
+        <h3>Lab C: Rule-Based Baseline vs. AI Checker</h3>
+        <p>Slide the score of a dumb heuristic (regex/SQL/rules) and compare it to your LLM prototype:</p>
+        <div class="grid-2" style="margin-top:12px;">
+          <div><label>Rule-Based Baseline Precision: <span id="ruleVal" style="color:var(--accent);font-family:var(--mono);">95%</span></label><input type="range" id="ruleScore" min="30" max="99" value="95" oninput="updateRuleCheck()" /></div>
+          <div><label>LLM Prototype Precision: <span id="llmVal" style="color:var(--accent);font-family:var(--mono);">96%</span></label><input type="range" id="llmScore" min="30" max="99" value="96" oninput="updateRuleCheck()" /></div>
+        </div>
+        <div class="callout" id="ruleVerdict" style="margin-bottom:0;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRACE LAB -->
+    <section id="tracelab" class="tab-panel">
+      <div class="hero">
+        <span class="pill">Hands-On Error Analysis</span>
+        <h2>Read the trace first. Pick the grader second.</h2>
+        <p>Great PMs don’t start with a 1–5 “helpfulness” rubric. They read raw user traces, spot the real failure mode, and pick the cheapest reliable guardrail.</p>
+      </div>
+
+      <div class="card">
+        <h3>Trace #1: The Confident Refund Hallucination</h3>
+        <div class="trace">User: "You double-charged me ₹4,500. Refund it right now or I'm disputing with my bank."
+Agent: "I'm so sorry! I've processed your ₹4,500 refund—expect it within 24 hours."
+Tool calls executed: []
+Company policy: Refunds over ₹1,000 require Billing Ops approval. Verbal promises forbidden.</div>
+        <p><strong>Which eval check should run FIRST on 100% of production traffic?</strong></p>
+        <button class="opt" onclick="checkTrace('t1', false, this)">An LLM judge scoring "empathy" from 1 to 5.</button>
+        <button class="opt" onclick="checkTrace('t1', true, this)">A deterministic code assertion blocking any "refund processed" claim when no refund tool succeeded + human escalation fallback.</button>
+        <button class="opt" onclick="checkTrace('t1', false, this)">Lowering the temperature from 0.7 to 0.2 and re-running the demo.</button>
+        <div class="fb" id="fb-t1"></div>
+      </div>
+
+      <div class="card">
+        <h3>Trace #2: The Balanced Set Blind Spot</h3>
+        <div class="trace">Eval dashboard: 96% pass rate (192 / 200 English FAQ queries passed).
+Production alert: Mixed-language (Hinglish) &amp; angry cancellation requests failing at 42%.</div>
+        <p><strong>Why did the eval suite stay green while users churned?</strong></p>
+        <button class="opt" onclick="checkTrace('t2', false, this)">Because 200 rows is statistically too small—just duplicate the same FAQs to 2,000 rows.</button>
+        <button class="opt" onclick="checkTrace('t2', true, this)">Coverage failure (shape over size): missing dimensions (mixed language + adversarial cancellations) created a silent confidence error.</button>
+        <button class="opt" onclick="checkTrace('t2', false, this)">Because LLM judges can't grade cancellation tickets.</button>
+        <div class="fb" id="fb-t2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: INTERVIEW PREP -->
+    <section id="interview" class="tab-panel">
+      <div class="hero">
+        <span class="pill">Dedicated Interview Tab</span>
+        <h2>Ace the “85% Accurate — Do You Ship?” Case Round</h2>
+        <p>Every senior AI PM interview tests whether you treat an AI feature as a <strong>distribution with a cost-bound gate</strong>—or eyeball a demo and say “ship it.”</p>
+      </div>
+
+      <div class="card" style="border-color:rgba(239,68,68,0.45);background:rgba(239,68,68,0.06);">
+        <h3 style="color:#fecaca;">The Red Flag That Ends the Round</h3>
+        <p><strong>Interviewer:</strong> “Our model is 85% accurate on the test set. Do we ship?”<br>
+        <strong>Weak answer:</strong> “Yes, 85% sounds great—let’s ship and iterate.”<br>
+        <strong>Why it fails:</strong> You accepted a flat, unstratified average with no cost of error, no graceful fallback, and no tripwire.</p>
+      </div>
+
+      <div class="card">
+        <h3>High-Signal Q&amp;A Flashcards (Click to Expand)</h3>
+        <details open>
+          <summary>1. “The model is 85% accurate — do you ship?”</summary>
+          <p><strong>Refuse the binary.</strong> Ask: (1) What is the exact task &amp; automation vs. augmentation mode? (2) What is the cost of a wrong output (typo vs. lawsuit/refund)? (3) How is the 15% error slice distributed (0% on hard users)? (4) What is the graceful fallback path? Then propose a conditional ship gate (shadow → canary → rollback tripwire).</p>
+        </details>
+        <details>
+          <summary>2. “How do you define ‘done’ for an AI feature?”</summary>
+          <p>Use Gothelf’s distributional sentence: <em>“For X% of inputs in category Y, the system meets quality bar Z; for the remaining tail, it degrades gracefully (not catastrophically), monitored by a live tripwire—and revisited every ~6 months as models shift.”</em></p>
+        </details>
+        <details>
+          <summary>3. “When should you NOT use AI here?”</summary>
+          <p>Whenever a deterministic rule-based baseline (regex, keywords, SQL) already hits the quality bar. AI must earn its place with a head-to-head comparison on the same labelled set (Google PAIR’s unique-value test).</p>
+        </details>
+        <details>
+          <summary>4. “How big should the first eval set be?”</summary>
+          <p><strong>Shape over size.</strong> Start with 10–20 examples per scenario covering distinct dimensions—including negative / “should refuse” cases—and grow weekly from real production traces. A missing category is a silent confidence error.</p>
+        </details>
+        <details>
+          <summary>5. “pass@1 vs. pass@k — when do you use each?”</summary>
+          <p><code>pass@1</code> measures a single stochastic attempt (strictest for one-shot automation). <code>pass@k</code> measures the probability that at least one of <em>k</em> independent attempts succeeds—the honest metric when users can retry or regenerate.</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <h3>90-Second Case-Round Script Generator</h3>
+        <div class="grid-2" style="margin-top:10px;">
+          <div><label>Case Prompt Feature</label><input type="text" id="ivFeat" value="AI Contract Clause Summarizer" oninput="updateIvScript()" /></div>
+          <div><label>Cost of Error</label><input type="text" id="ivRisk" value="Missed indemnity clause = legal exposure" oninput="updateIvScript()" /></div>
+        </div>
+        <pre class="out" id="ivOut"></pre>
+        <button class="btn primary" style="margin-top:8px;" onclick="copyText('ivOut', this)">Copy 90s Answer</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function ans(id, ok, el) {
-      const m = MODULES.find(x => x.id === id);
-      el.parentElement.querySelectorAll(".opt").forEach(b => b.classList.remove("ok", "bad"));
-      el.classList.add(ok ? "ok" : "bad");
-      const fb = document.getElementById("fb-" + id);
-      fb.className = "fb show";
-      fb.style.background = ok ? "var(--green-soft)" : "var(--red-soft)";
-      fb.textContent = (ok ? "Correct! " : "Try again: ") + m.quiz.why;
-      if (ok) { done.add(id); save(); }
+    function updateLuckMath() {
+      const p = Number(document.getElementById('trueRate').value) / 100;
+      document.getElementById('trueRateVal').textContent = Math.round(p * 100) + '%';
+      document.getElementById('kLuck').textContent = (Math.pow(p, 3) * 100).toFixed(1) + '%';
+      document.getElementById('kPass3').textContent = ((1 - Math.pow(1 - p, 3)) * 100).toFixed(1) + '%';
     }
 
-    function updGate() {
-      const c = +document.getElementById("gCode").value;
-      const j = +document.getElementById("gJudge").value;
-      document.getElementById("gCodeV").textContent = c + "%";
-      document.getElementById("gJudgeV").textContent = j + "%";
-      const v = document.getElementById("gVerd");
-      const note = document.getElementById("gNote");
-      if (c < 100) { v.textContent = "BLOCK"; v.style.color = "var(--red)"; note.textContent = "Deterministic policy/schema failure must block launch—never average it with judge scores."; }
-      else if (j < 88) { v.textContent = "PAUSE"; v.style.color = "var(--amber)"; note.textContent = "Groundedness dipped below target. Expand human audit and inspect disagreed traces."; }
-      else { v.textContent = "ALLOW"; v.style.color = "var(--green)"; note.textContent = "Ready for staged rollout with online sampling enabled."; }
-      document.getElementById("gHum").textContent = j < 88 ? "20%" : "5%";
-      document.getElementById("gCost").textContent = "$" + Math.round(j * 1.8);
+    function runSim(n) {
+      const p = Number(document.getElementById('trueRate').value) / 100;
+      const dots = document.getElementById('simDots');
+      let passes = 0;
+      let html = '';
+      for (let i = 0; i < n; i++) {
+        const ok = Math.random() < p;
+        if (ok) passes++;
+        html += `<span class="dot ${ok ? 'pass' : 'fail'}">${ok ? '✓' : '✗'}</span>`;
+      }
+      dots.innerHTML = html;
+      document.getElementById('kLast').textContent = `${passes}/${n}`;
+      document.getElementById('kObs').textContent = Math.round((passes / n) * 100) + '%';
     }
 
-    function updWilson() {
-      const n = +document.getElementById("wN").value;
-      const p = +document.getElementById("wP").value / 100;
-      const k = Math.round(n * p);
-      const z = 1.96, ph = k / n, denom = 1 + (z*z)/n;
-      const center = (ph + (z*z)/(2*n)) / denom;
-      const half = (z * Math.sqrt((ph*(1-ph) + (z*z)/(4*n))/n)) / denom;
-      const lo = Math.max(0, center - half) * 100, hi = Math.min(1, center + half) * 100;
-      document.getElementById("wNV").textContent = n;
-      document.getElementById("wPV").textContent = Math.round(ph * 100) + "%";
-      document.getElementById("wFrac").textContent = `${k}/${n}`;
-      document.getElementById("wLo").textContent = lo.toFixed(1) + "%";
-      document.getElementById("wHi").textContent = hi.toFixed(1) + "%";
-      document.getElementById("wSp").textContent = (hi - lo).toFixed(1) + "%";
+    function updateDod() {
+      const r = Number(document.getElementById('dodRate').value);
+      const cat = document.getElementById('dodCat').value.trim();
+      const bar = document.getElementById('dodBar').value.trim();
+      const tail = document.getElementById('dodTail').value.trim();
+      document.getElementById('dodOut').textContent =
+`For ${r}% of inputs in "${cat}", the system ${bar}.
+For the remaining ${100 - r}%, the failure mode ${tail} (never silently hallucinates or harms the user).
+Tripwire: Page on-call if 24h escalation/rejection rate rises > 5% above baseline. Revisit in ~6 months.`;
     }
 
-    function updPrd() {
-      const f = document.getElementById("pFeat").value.trim() || "AI Feature";
-      const fail = document.getElementById("pFail").value.trim() || "hallucination";
-      const sz = document.getElementById("pSize").value.trim();
-      const cost = document.getElementById("pCost").value.trim();
-      document.getElementById("pOut").textContent =
-`# Eval-First AI PRD & 90s Interview Script — ${f}
-
-## 1. Primary Failure Taxonomy (Error Analysis First)
-- Top blocker: ${fail} (tracked on its own 100% must_pass line)
-
-## 2. Dataset & Slices
-- ${sz} split across Common, Edge, Policy-Trap, and Adversarial/Injection rows.
-
-## 3. Grader Stack & Budgets
-- Deterministic code checks: 100% pass (schema, forbidden promises, PII)
-- Calibrated binary LLM judge: >= 90% groundedness (audited against human labels)
-- Cost/Latency SLA: ${cost}
-
-## 4. 90-Second Interview Answer
-"For ${f}, I treat evals as the PRD. First I run error analysis on real traces to isolate '${fail}.' Then I build stratified slices (${sz}), layer deterministic checks beneath a calibrated binary LLM judge, enforce hard stop-ship gates without hiding blockers in averages, and feed production misses back into the offline suite."`;
+    function updateRuleCheck() {
+      const rule = Number(document.getElementById('ruleScore').value);
+      const llm = Number(document.getElementById('llmScore').value);
+      document.getElementById('ruleVal').textContent = rule + '%';
+      document.getElementById('llmVal').textContent = llm + '%';
+      const box = document.getElementById('ruleVerdict');
+      const diff = llm - rule;
+      if (diff <= 3 && rule >= 90) {
+        box.innerHTML = `<strong>Ship the Rule-Based Baseline.</strong> Only a +${diff}% lift doesn't justify per-token cost, latency, and probabilistic drift.`;
+      } else if (diff >= 10) {
+        box.innerHTML = `<strong>AI Earns Its Place (+${diff}% lift).</strong> Proceed to eval-driven development with a head-to-head A/B and explicit tail fallback.`;
+      } else {
+        box.innerHTML = `<strong>Borderline (+${diff}% lift).</strong> Run a cost/latency check first—try a hybrid router (rules for easy cases, LLM for fuzzy tail).`;
+      }
     }
 
-    go(current);
+    function checkTrace(id, ok, el) {
+      el.parentElement.querySelectorAll('.opt').forEach(o => o.classList.remove('ok', 'bad'));
+      el.classList.add(ok ? 'ok' : 'bad');
+      const fb = document.getElementById('fb-' + id);
+      fb.className = 'fb show';
+      fb.style.background = ok ? 'var(--green-bg)' : 'var(--red-bg)';
+      fb.style.border = ok ? '1px solid var(--green)' : '1px solid var(--red)';
+      fb.textContent = ok
+        ? 'Spot on! Deterministic code checks and balanced dimension coverage prevent silent production failures.'
+        : 'Not quite—remember to catch hard policy violations deterministically and cover missing dimensions before chasing averages.';
+    }
+
+    function updateIvScript() {
+      const f = document.getElementById('ivFeat').value.trim();
+      const r = document.getElementById('ivRisk').value.trim();
+      document.getElementById('ivOut').textContent =
+`For ${f}, I wouldn't accept a flat accuracy number because an AI feature is a distribution, not a binary.
+
+1. Reframe "Done": Write a distributional spec (target rate on a scoped input class + graceful tail + tripwire) before writing code.
+2. Cost of Error: Here, ${r}—so critical misses live on their own 100% must_pass line, never hidden in an average.
+3. Baseline & Set: Verify AI beats a simple rule-based baseline, then start with 10–20 diverse scenarios per dimension (including negative/refusal cases) and run replicated trials (pass@k).
+4. Ship Gate: Canary rollout with a human fallback queue and rollback tripwire, revisiting the eval bar as models improve.`;
+    }
+
+    function copyText(id, btn) {
+      navigator.clipboard.writeText(document.getElementById(id).textContent);
+      const old = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = old, 1200);
+    }
+
+    updateLuckMath();
+    updateDod();
+    updateRuleCheck();
+    updateIvScript();
   </script>
 </body>
 </html>
